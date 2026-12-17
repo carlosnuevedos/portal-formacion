@@ -228,4 +228,111 @@ if "idx_leccion" not in st.session_state:
 # --- BARRA LATERAL ---
 with st.sidebar:
     st.markdown("### 📚 Módulos de Formación")
-    modulo_seleccionado = st.selectbox("Selecciona un módulo:",
+    modulo_seleccionado = st.selectbox("Selecciona un módulo:", list(CURSOS.keys()))
+    lecciones = CURSOS[modulo_seleccionado]
+
+    filtro = st.text_input("🔎 Buscar lección...", placeholder="Ej: 1149, etiquetas...")
+    if filtro:
+        lecciones_filtradas = [
+            l for l in lecciones
+            if filtro.lower() in l["titulo"].lower() or filtro.lower() in l["descripcion"].lower()
+        ]
+    else:
+        lecciones_filtradas = lecciones
+
+    if not lecciones_filtradas:
+        st.warning("No hay lecciones que coincidan con tu búsqueda.")
+        st.stop()
+
+    titulos = [l["titulo"] for l in lecciones_filtradas]
+    idx_seguro = min(st.session_state.idx_leccion, len(titulos) - 1)
+    titulo_elegido = st.radio("Lecciones disponibles:", titulos, index=idx_seguro)
+    st.session_state.idx_leccion = titulos.index(titulo_elegido)
+
+    st.divider()
+    total_lecciones = sum(len(v) for v in CURSOS.values())
+    progreso = len(st.session_state.completadas) / total_lecciones if total_lecciones else 0
+    st.caption(f"Progreso en esta sesión: **{len(st.session_state.completadas)} / {total_lecciones}**")
+    st.progress(progreso)
+
+leccion_actual = lecciones_filtradas[st.session_state.idx_leccion]
+
+# --- ENCABEZADO ---
+st.markdown(
+    f"""
+    <div class="main-header">
+        <h1>🎓 Portal de Formación</h1>
+        <p>{modulo_seleccionado}</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+# Selector desplegable visible directamente en la pantalla
+nuevo_titulo = st.selectbox(
+    "Ir a la lección:",
+    titulos,
+    index=st.session_state.idx_leccion,
+    label_visibility="collapsed",
+)
+if nuevo_titulo != leccion_actual["titulo"]:
+    st.session_state.idx_leccion = titulos.index(nuevo_titulo)
+    st.rerun()
+
+st.subheader(leccion_actual["titulo"])
+st.caption(f"⏱️ Duración estimada: {leccion_actual['duracion']}")
+
+# --- REPRODUCTOR DE VÍDEO ---
+if leccion_actual["tipo"] == "youtube":
+    st.video(leccion_actual["url"])
+elif leccion_actual["tipo"] == "drive":
+    file_id = leccion_actual["url"]
+    stream_url = f"https://drive.google.com/uc?export=download&id={file_id}"
+    st.markdown(
+        f"""
+        <video class="video-player" controls playsinline preload="metadata">
+            <source src="{stream_url}" type="video/mp4">
+            Tu navegador no soporta reproducción de vídeo HTML5 directa.
+        </video>
+        """,
+        unsafe_allow_html=True,
+    )
+
+# --- BOTONES ANTERIOR / SIGUIENTE ---
+nav_col1, nav_col2 = st.columns(2)
+with nav_col1:
+    if st.button("⬅️ Anterior", disabled=(st.session_state.idx_leccion == 0), use_container_width=True):
+        st.session_state.idx_leccion -= 1
+        st.rerun()
+with nav_col2:
+    if st.button("Siguiente ➡️", disabled=(st.session_state.idx_leccion >= len(titulos) - 1), use_container_width=True):
+        st.session_state.idx_leccion += 1
+        st.rerun()
+
+# --- DESCRIPCIÓN Y PUNTOS CLAVE ---
+st.markdown(
+    f"""
+    <div class="lesson-card">
+        <h4>📝 Descripción</h4>
+        <p>{leccion_actual['descripcion']}</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown("#### ✅ Puntos clave")
+for punto in leccion_actual["puntos_clave"]:
+    st.markdown(f"- {punto}")
+
+st.write("")
+ya_vista = leccion_actual["id"] in st.session_state.completadas
+if st.button(
+    "✓ Lección completada" if ya_vista else "Marcar como completada",
+    type="secondary" if ya_vista else "primary",
+    use_container_width=True,
+):
+    if ya_vista:
+        st.session_state.completadas.remove(leccion_actual["id"])
+    else:
+        st.session_state.completadas.add(leccion_actual["id"])
+    st.rerun()

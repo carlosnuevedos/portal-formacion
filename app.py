@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 
 # --- CONFIGURACIÓN DE LA PÁGINA ---
 st.set_page_config(
@@ -41,6 +40,16 @@ st.markdown(
         font-size: 0.85rem;
     }
 
+    .video-player {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        background-color: #0b1f3a;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+        margin-bottom: 0.9rem;
+        display: block;
+    }
+
     .lesson-card {
         background-color: #f8fafc;
         border: 1px solid #e2e8f0;
@@ -60,7 +69,6 @@ st.markdown(
         color: #1e293b;
     }
 
-    /* Ajustes específicos para pantallas estrechas de móvil */
     @media (max-width: 768px) {
         .block-container {
             padding-top: 0.8rem;
@@ -276,99 +284,4 @@ st.caption(f"⏱️ Duración estimada: {leccion_actual['duracion']}")
 
 # --- REPRODUCTOR DE VÍDEO ---
 if leccion_actual["tipo"] == "youtube":
-    st.video(leccion_actual["url"])
-elif leccion_actual["tipo"] == "drive":
-    file_id = leccion_actual["url"]
-    if file_id == "PON_AQUI_EL_ID_DE_GOOGLE_DRIVE":
-        st.info(
-            "💡 Aquí aparecerá el vídeo de Google Drive cuando sustituyas "
-            "`PON_AQUI_EL_ID_DE_GOOGLE_DRIVE` por el ID real del archivo."
-        )
-    else:
-        embed_url = f"https://drive.google.com/file/d/{file_id}/preview"
-        components.html(
-            f"""
-            <style>
-                * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-                .stage {{
-                    width: 100%;
-                    height: 210px;
-                    overflow: hidden;
-                    border-radius: 10px;
-                    background: #0b1f3a;
-                    position: relative;
-                }}
-                .scaler {{
-                    width: 640px;
-                    height: 360px;
-                    transform-origin: top left;
-                    transform: scale(0.56);
-                }}
-                @media (min-width: 450px) {{
-                    .scaler {{
-                        transform: scale(0.68);
-                    }}
-                }}
-                @media (min-width: 650px) {{
-                    .stage {{
-                        height: 360px;
-                    }}
-                    .scaler {{
-                        transform: scale(1);
-                    }}
-                }}
-                iframe {{
-                    width: 640px;
-                    height: 360px;
-                    border: 0;
-                    display: block;
-                }}
-            </style>
-            <div class="stage">
-                <div class="scaler">
-                    <iframe src="{embed_url}" allow="autoplay; fullscreen" allowfullscreen></iframe>
-                </div>
-            </div>
-            """,
-            height=225,
-            scrolling=False,
-        )
-
-# --- BOTONES ANTERIOR / SIGUIENTE ---
-nav_col1, nav_col2 = st.columns(2)
-with nav_col1:
-    if st.button("⬅️ Anterior", disabled=(st.session_state.idx_leccion == 0), use_container_width=True):
-        st.session_state.idx_leccion -= 1
-        st.rerun()
-with nav_col2:
-    if st.button("Siguiente ➡️", disabled=(st.session_state.idx_leccion >= len(titulos) - 1), use_container_width=True):
-        st.session_state.idx_leccion += 1
-        st.rerun()
-
-# --- DESCRIPCIÓN Y PUNTOS CLAVE ---
-st.markdown(
-    f"""
-    <div class="lesson-card">
-        <h4>📝 Descripción</h4>
-        <p>{leccion_actual['descripcion']}</p>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-st.markdown("#### ✅ Puntos clave")
-for punto in leccion_actual["puntos_clave"]:
-    st.markdown(f"- {punto}")
-
-st.write("")
-ya_vista = leccion_actual["id"] in st.session_state.completadas
-if st.button(
-    "✓ Lección completada" if ya_vista else "Marcar como completada",
-    type="secondary" if ya_vista else "primary",
-    use_container_width=True,
-):
-    if ya_vista:
-        st.session_state.completadas.remove(leccion_actual["id"])
-    else:
-        st.session_state.completadas.add(leccion_actual["id"])
-    st.rerun()
+    st.video(leccion_actual["url

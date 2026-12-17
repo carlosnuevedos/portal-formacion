@@ -175,25 +175,4 @@ CURSOS = {
             "titulo": "1.6 Modificar pallets compactados y etiquetas",
             "duracion": "4:02",
             "tipo": "drive",
-            "url": "16ZVJQoEZhVXP7ytxMK9FotGmuKAa6u5s",
-            "descripcion": "Ajustes en Systore e impresión/actualización de etiquetas en PalletLabel.",
-            "puntos_clave": [
-                "Modificar cantidades en Systore.",
-                "Generar e imprimir la nueva etiqueta en PalletLabel.",
-            ],
-        },
-        {
-            "id": "1.7",
-            "titulo": "1.7 Rechazo",
-            "duracion": "1:03",
-            "tipo": "drive",
-            "url": "1MICyJqGwbmcf-vsncaAg9y9cxRa45Sxr",
-            "descripcion": "Qué hacer cuando un pallet debe ser rechazado durante la compactación.",
-            "puntos_clave": [
-                "Registrar el motivo del rechazo.",
-                "Mover el pallet a la zona designada.",
-            ],
-        },
-        {
-            "id": "1.8",
-            "titulo": "1.8 Hoja Control de Compact
+            "url": "16ZVJQoEZhVXP7ytxMK9FotGmuKA

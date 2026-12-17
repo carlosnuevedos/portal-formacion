@@ -5,20 +5,19 @@ import streamlit.components.v1 as components
 st.set_page_config(
     page_title="Portal de Formación | Azentis",
     page_icon="🎓",
-    layout="centered",  # Mejor lectura en móvil y PC sin desbordar
-    initial_sidebar_state="collapsed",  # No tapa la pantalla en móvil al entrar
+    layout="centered",
+    initial_sidebar_state="collapsed",
 )
 
 # --- ESTILOS RESPONSIVE (MÓVIL + PC) ---
 st.markdown(
     """
     <style>
-    /* Reducir márgenes laterales en móvil */
     .block-container {
-        padding-top: 1.5rem;
+        padding-top: 1.2rem;
         padding-bottom: 2rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
+        padding-left: 0.9rem;
+        padding-right: 0.9rem;
         max-width: 900px;
     }
 
@@ -28,7 +27,7 @@ st.markdown(
         border-radius: 12px;
         border-left: 5px solid #f59e0b;
         color: white;
-        margin-bottom: 1.2rem;
+        margin-bottom: 1rem;
     }
     .main-header h1 {
         margin: 0;
@@ -42,33 +41,12 @@ st.markdown(
         font-size: 0.85rem;
     }
 
-    /* Contenedor de vídeo 16:9 adaptable a cualquier pantalla */
-    .video-container {
-        position: relative;
-        width: 100%;
-        padding-bottom: 56.25%; /* Relación 16:9 */
-        height: 0;
-        overflow: hidden;
-        border-radius: 10px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-        background-color: #0b1f3a;
-        margin-bottom: 1rem;
-    }
-    .video-container iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-    }
-
     .lesson-card {
         background-color: #f8fafc;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
         padding: 1rem;
-        margin-top: 0.5rem;
+        margin-top: 0.75rem;
         margin-bottom: 1rem;
     }
     .lesson-card h4 {
@@ -82,22 +60,28 @@ st.markdown(
         color: #1e293b;
     }
 
-    /* Ajustes específicos para pantallas de móvil */
+    /* Ajustes específicos para pantallas estrechas de móvil */
     @media (max-width: 768px) {
         .block-container {
-            padding-top: 1rem;
-            padding-left: 0.7rem;
-            padding-right: 0.7rem;
+            padding-top: 0.8rem;
+            padding-left: 0.65rem;
+            padding-right: 0.65rem;
         }
         .main-header {
             padding: 0.85rem 1rem;
-            margin-bottom: 1rem;
+            margin-bottom: 0.85rem;
         }
         .main-header h1 {
             font-size: 1.25rem;
         }
         h3 {
             font-size: 1.15rem !important;
+        }
+        div.stButton > button {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+            font-size: 0.9rem;
+            white-space: nowrap;
         }
     }
     </style>
@@ -106,7 +90,6 @@ st.markdown(
 )
 
 # --- CATÁLOGO DE VÍDEOS ---
-# 'tipo': puede ser "youtube" o "drive" (en drive solo pon el ID del archivo en 'url')
 CURSOS = {
     "Procedimientos Primera Planta": [
         {
@@ -237,8 +220,6 @@ if "idx_leccion" not in st.session_state:
 
 # --- BARRA LATERAL ---
 with st.sidebar:
-    # Si pones tu logo en assets/logo.png, descomenta la siguiente línea:
-    # st.image("assets/logo.png", width=180)
     st.markdown("### 📚 Módulos de Formación")
     modulo_seleccionado = st.selectbox("Selecciona un módulo:", list(CURSOS.keys()))
     lecciones = CURSOS[modulo_seleccionado]
@@ -280,7 +261,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Selector desplegable visible directamente en la pantalla (muy cómodo en móvil)
+# Selector desplegable visible directamente en la pantalla
 nuevo_titulo = st.selectbox(
     "Ir a la lección:",
     titulos,
@@ -294,7 +275,7 @@ if nuevo_titulo != leccion_actual["titulo"]:
 st.subheader(leccion_actual["titulo"])
 st.caption(f"⏱️ Duración estimada: {leccion_actual['duracion']}")
 
-# --- REPRODUCTOR DE VÍDEO RESPONSIVE 16:9 ---
+# --- REPRODUCTOR DE VÍDEO RESPONSIVE ---
 if leccion_actual["tipo"] == "youtube":
     st.video(leccion_actual["url"])
 elif leccion_actual["tipo"] == "drive":
@@ -306,16 +287,38 @@ elif leccion_actual["tipo"] == "drive":
         )
     else:
         embed_url = f"https://drive.google.com/file/d/{file_id}/preview"
-        st.markdown(
+        components.html(
             f"""
-            <div class="video-container">
+            <style>
+                * {{
+                    box-sizing: border-box;
+                    margin: 0;
+                    padding: 0;
+                }}
+                .wrapper {{
+                    width: 100%;
+                    aspect-ratio: 16 / 9;
+                    border-radius: 10px;
+                    overflow: hidden;
+                    background-color: #0b1f3a;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+                }}
+                iframe {{
+                    width: 100%;
+                    height: 100%;
+                    border: 0;
+                    display: block;
+                }}
+            </style>
+            <div class="wrapper">
                 <iframe src="{embed_url}" allow="autoplay; fullscreen" allowfullscreen></iframe>
             </div>
             """,
-            unsafe_allow_html=True,
+            height=230,
+            scrolling=False,
         )
 
-# --- BOTONES ANTERIOR / SIGUIENTE (COMODIDAD EN MÓVIL) ---
+# --- BOTONES ANTERIOR / SIGUIENTE ---
 nav_col1, nav_col2 = st.columns(2)
 with nav_col1:
     if st.button("⬅️ Anterior", disabled=(st.session_state.idx_leccion == 0), use_container_width=True):

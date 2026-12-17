@@ -1,13 +1,17 @@
 from pathlib import Path
+from PIL import Image
 import streamlit as st
 import streamlit.components.v1 as components
 
 TITULO_PORTAL = "FORMACIÓN PERSAN SILO 1ª PLANTA"
 LOGO_FILENAME = "AZENTIS-SIN-FONDO.png"
 
+_logo_file = Path(LOGO_FILENAME)
+_page_icon = Image.open(_logo_file) if _logo_file.exists() else "📦"
+
 st.set_page_config(
     page_title=TITULO_PORTAL,
-    page_icon="🎓",
+    page_icon=_page_icon,
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -44,110 +48,119 @@ st.markdown(
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
         }
 
+        /* Fondo claro para resaltar el logo de la empresa */
         .stApp {
             background:
-                radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.16), transparent 36%),
-                radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.10), transparent 32%),
-                linear-gradient(180deg, #070b14 0%, #0b1220 55%, #070b14 100%);
-            color: #e2e8f0;
+                radial-gradient(circle at 10% 6%, rgba(14, 165, 233, 0.14), transparent 36%),
+                radial-gradient(circle at 90% 15%, rgba(2, 132, 199, 0.10), transparent 34%),
+                linear-gradient(180deg, #eef2f7 0%, #e4ebf3 55%, #edf2f7 100%);
+            color: #0f172a;
         }
 
         .block-container {
-            max-width: 1080px;
-            padding-top: 1.4rem;
-            padding-bottom: 3.5rem;
+            max-width: 1120px;
+            padding-top: 1.6rem;
+            padding-bottom: 4rem;
         }
 
-        /* Cabecera moderna */
+        /* Más separación horizontal y vertical entre columnas/ventanas */
+        [data-testid="stHorizontalBlock"] {
+            gap: 1.4rem;
+            margin-bottom: 1.1rem;
+        }
+
+        /* Cabecera clara con contraste limpio */
         .portal-banner {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 20px;
-            padding: 20px 26px;
-            border-radius: 20px;
-            background: rgba(15, 23, 42, 0.78);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.42);
-            margin-bottom: 1.6rem;
+            gap: 22px;
+            padding: 22px 28px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+            margin-bottom: 2.1rem;
         }
         .portal-eyebrow {
-            font-size: 0.72rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            letter-spacing: 0.16em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            color: #38bdf8;
+            color: #0284c7;
             margin-bottom: 6px;
         }
         .portal-title {
-            font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+            font-size: clamp(1.35rem, 3.1vw, 2.3rem);
             font-weight: 800;
             letter-spacing: -0.02em;
-            color: #f8fafc;
+            color: #0f172a;
             margin: 0;
-            line-height: 1.1;
+            line-height: 1.12;
         }
         .portal-chip {
-            padding: 7px 12px;
+            padding: 8px 14px;
             border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #bae6fd;
-            background: rgba(2, 132, 199, 0.18);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #0369a1;
+            background: #e0f2fe;
+            border: 1px solid #bae6fd;
             white-space: nowrap;
         }
 
         /* Ventana principal "Acceder a la formación" */
         .access-shell {
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(148, 163, 184, 0.22);
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 23, 42, 0.10);
             border-radius: 24px;
-            padding: 26px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+            padding: 28px;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+            margin-bottom: 1.8rem;
         }
         .access-top {
             display: flex;
             flex-wrap: wrap;
             align-items: flex-end;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
             padding-bottom: 18px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+            margin-bottom: 22px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.10);
         }
         .access-heading {
-            font-size: 1.5rem;
+            font-size: 1.55rem;
             font-weight: 800;
-            color: #f8fafc;
+            color: #0f172a;
             margin: 0;
         }
         .access-desc {
-            color: #94a3b8;
-            font-size: 0.94rem;
+            color: #475569;
+            font-size: 0.95rem;
             margin: 4px 0 0 0;
         }
 
-        /* Tarjetas de sección dentro de Acceder a la formación */
+        /* Tarjetas flotantes de sección */
         .section-card {
-            position: relative;
-            background: linear-gradient(160deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.92) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.28);
-            border-radius: 18px;
-            padding: 20px 22px;
-            margin-bottom: 12px;
+            background: #ffffff;
+            border: 1px solid rgba(2, 132, 199, 0.22);
+            border-radius: 20px;
+            padding: 22px 24px;
+            margin-bottom: 1.15rem;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
             transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
         }
         .section-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(56, 189, 248, 0.65);
-            box-shadow: 0 14px 32px rgba(2, 132, 199, 0.18);
+            transform: translateY(-3px);
+            border-color: #0284c7;
+            box-shadow: 0 16px 32px rgba(2, 132, 199, 0.14);
         }
         .section-card.locked {
-            background: rgba(15, 23, 42, 0.45);
-            border: 1px dashed rgba(148, 163, 184, 0.25);
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            box-shadow: none;
         }
         .section-meta {
             display: flex;
@@ -158,97 +171,100 @@ st.markdown(
         }
         .section-code {
             font-size: 0.74rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.1em;
-            color: #38bdf8;
+            color: #0284c7;
         }
         .section-badge {
             font-size: 0.72rem;
             font-weight: 700;
             padding: 3px 10px;
             border-radius: 999px;
-            background: rgba(16, 185, 129, 0.16);
-            color: #6ee7b7;
-            border: 1px solid rgba(16, 185, 129, 0.35);
+            background: #dcfce7;
+            color: #15803d;
+            border: 1px solid #86efac;
         }
         .section-badge.muted {
-            background: rgba(148, 163, 184, 0.14);
-            color: #94a3b8;
-            border-color: rgba(148, 163, 184, 0.25);
+            background: #e2e8f0;
+            color: #475569;
+            border-color: #cbd5e1;
         }
         .section-title {
             font-size: 1.25rem;
             font-weight: 800;
-            color: #f8fafc;
+            color: #0f172a;
             margin: 0 0 6px 0;
         }
         .section-sub {
-            font-size: 0.88rem;
-            color: #94a3b8;
-            margin: 0 0 14px 0;
+            font-size: 0.89rem;
+            color: #475569;
+            margin: 0 0 12px 0;
         }
 
-        /* Filas de temario tipo curriculum moderno */
+        /* Filas de temario */
         .lesson-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(148, 163, 184, 0.16);
-            border-radius: 14px;
-            padding: 13px 16px;
-            margin-bottom: 8px;
+            gap: 14px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 15px;
+            padding: 14px 18px;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
         .lesson-row.done {
-            border-color: rgba(16, 185, 129, 0.35);
-            background: rgba(6, 78, 59, 0.22);
+            border-color: #4ade80;
+            background: #f0fdf4;
         }
         .lesson-title {
             font-weight: 600;
-            color: #f1f5f9;
+            color: #0f172a;
             font-size: 0.96rem;
         }
         .lesson-tag {
-            font-size: 0.76rem;
-            color: #94a3b8;
+            font-size: 0.78rem;
+            color: #475569;
             white-space: nowrap;
         }
 
         /* Reproductor */
         .player-shell {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.22);
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
             border-radius: 20px;
-            padding: 14px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            padding: 16px;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+            margin-bottom: 1.2rem;
         }
 
         /* Botones */
         .stButton > button {
             border-radius: 12px !important;
             font-weight: 600 !important;
-            border: 1px solid rgba(148, 163, 184, 0.26) !important;
-            background: rgba(30, 41, 59, 0.85) !important;
-            color: #f8fafc !important;
+            border: 1px solid #cbd5e1 !important;
+            background: #ffffff !important;
+            color: #0f172a !important;
             transition: all 0.16s ease !important;
         }
         .stButton > button:hover:not(:disabled) {
-            border-color: #38bdf8 !important;
-            background: rgba(2, 132, 199, 0.28) !important;
+            border-color: #0284c7 !important;
+            background: #f0f9ff !important;
         }
         .stButton > button[kind="primary"] {
-            background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
             border: none !important;
             color: #ffffff !important;
-            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.28) !important;
+            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24) !important;
         }
 
         @media (max-width: 680px) {
             .portal-banner {
                 flex-direction: column;
                 align-items: flex-start;
-                padding: 16px 18px;
+                padding: 18px;
+                margin-bottom: 1.4rem;
             }
             .access-shell {
                 padding: 18px 16px;
@@ -267,17 +283,16 @@ def _extraer_vimeo_id(valor: str) -> str:
 
 
 def _render_logo() -> None:
-    logo_path = Path(LOGO_FILENAME)
-    if logo_path.exists():
-        st.image(str(logo_path), width=128)
+    if _logo_file.exists():
+        st.image(str(_logo_file), width=132)
     else:
         st.markdown(
             """
             <div style="
                 padding: 10px 14px;
                 border-radius: 12px;
-                border: 1px dashed rgba(148,163,184,0.4);
-                color: #94a3b8;
+                border: 1px dashed #94a3b8;
+                color: #475569;
                 font-size: 0.78rem;
             ">
                 AZENTIS-SIN-FONDO.png
@@ -289,13 +304,13 @@ def _render_logo() -> None:
 
 def _render_header() -> None:
     st.markdown('<div class="portal-banner">', unsafe_allow_html=True)
-    col_logo, col_title, col_chip = st.columns([1.3, 5.5, 2], vertical_alignment="center")
+    col_logo, col_title, col_chip = st.columns([1.3, 5.5, 2], gap="large", vertical_alignment="center")
     with col_logo:
         _render_logo()
     with col_title:
         st.markdown(
             f"""
-            <div class="portal-eyebrow">Azentis · Centro de entrenamiento</div>
+            <div class="portal-eyebrow">Azentis Logística</div>
             <h1 class="portal-title">{TITULO_PORTAL}</h1>
             """,
             unsafe_allow_html=True,
@@ -371,7 +386,7 @@ if vista == "inicio":
         <div class="access-shell">
             <div class="access-top">
                 <div>
-                    <div class="portal-eyebrow">Portal de acceso</div>
+                    <div class="portal-eyebrow">Azentis Logística</div>
                     <h2 class="access-heading">Acceder a la formación</h2>
                     <p class="access-desc">Elige una sección operativa para abrir su temario y reproducir los vídeos.</p>
                 </div>
@@ -381,7 +396,7 @@ if vista == "inicio":
         unsafe_allow_html=True,
     )
 
-    cols = st.columns(2)
+    cols = st.columns(2, gap="large")
     for idx, mod in enumerate(MODULOS):
         hechas_mod = sum(
             1 for lec in mod["lecciones"] if f"{mod['id']}:{lec['id']}" in st.session_state.completadas
@@ -396,7 +411,7 @@ if vista == "inicio":
                     </div>
                     <h3 class="section-title">{mod['titulo']}</h3>
                     <p class="section-sub">{mod['subtitulo']}</p>
-                    <div style="font-size:0.82rem; color:#cbd5e1; margin-bottom:10px;">
+                    <div style="font-size:0.84rem; color:#334155; font-weight:600; margin-bottom:10px;">
                         {len(mod['lecciones'])} lecciones · {hechas_mod} revisadas
                     </div>
                 </div>
@@ -419,9 +434,9 @@ if vista == "inicio":
                     <span class="section-code" style="color:#64748b;">MOD-FUTURO</span>
                     <span class="section-badge muted">Próximamente</span>
                 </div>
-                <h3 class="section-title" style="color:#94a3b8;">Nueva sección</h3>
+                <h3 class="section-title" style="color:#475569;">Nueva sección</h3>
                 <p class="section-sub">Añade más bloques en <code>MODULOS</code> conforme subas nuevos procedimientos.</p>
-                <div style="font-size:0.82rem; color:#64748b; margin-bottom:10px;">Pendiente de publicación</div>
+                <div style="font-size:0.84rem; color:#64748b; margin-bottom:10px;">Pendiente de publicación</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -430,7 +445,7 @@ if vista == "inicio":
     st.markdown("</div>", unsafe_allow_html=True)
 
 elif vista == "modulo":
-    c_back, c_prog = st.columns([1.4, 3.6], vertical_alignment="center")
+    c_back, c_prog = st.columns([1.4, 3.6], gap="large", vertical_alignment="center")
     with c_back:
         if st.button("← Acceder a la formación", key="btn_back_inicio", use_container_width=True):
             _ir_a_vista("inicio")
@@ -442,7 +457,7 @@ elif vista == "modulo":
 
     st.markdown(
         f"""
-        <div class="access-shell" style="margin-top:0.8rem;">
+        <div class="access-shell" style="margin-top:1.1rem;">
             <div class="access-top">
                 <div>
                     <div class="portal-eyebrow">{modulo['codigo']} · Temario</div>
@@ -459,7 +474,7 @@ elif vista == "modulo":
         clave = f"{modulo['id']}:{lec['id']}"
         hecho = clave in st.session_state.completadas
         row_cls = "lesson-row done" if hecho else "lesson-row"
-        col_row, col_go = st.columns([5.8, 1.4], vertical_alignment="center")
+        col_row, col_go = st.columns([5.8, 1.4], gap="medium", vertical_alignment="center")
         with col_row:
             dur = f" · {lec['duracion']}" if lec["duracion"] else ""
             estado_lbl = "Revisado" if hecho else "Vídeo"
@@ -482,7 +497,7 @@ elif vista == "leccion":
     leccion = lecciones[leccion_idx]
     clave = f"{modulo['id']}:{leccion['id']}"
 
-    nav1, nav2 = st.columns(2)
+    nav1, nav2 = st.columns(2, gap="large")
     with nav1:
         if st.button(f"← Temario {modulo['titulo']}", key="btn_to_mod", use_container_width=True):
             _ir_a_vista("modulo", modulo_idx=modulo_idx)
@@ -492,16 +507,15 @@ elif vista == "leccion":
 
     st.markdown(
         f"""
-        <div class="access-shell" style="margin-top:0.8rem;">
+        <div class="access-shell" style="margin-top:1.1rem;">
             <div class="portal-eyebrow">{modulo['titulo']} · Lección {leccion_idx + 1} de {len(lecciones)}</div>
-            <h2 class="access-heading" style="margin-bottom:14px;">{leccion['titulo']}</h2>
+            <h2 class="access-heading" style="margin-bottom:16px;">{leccion['titulo']}</h2>
         """,
         unsafe_allow_html=True,
     )
 
     _render_video_vimeo(leccion["url"])
 
-    st.write("")
     marcado = st.checkbox(
         "Marcar esta lección como revisada",
         value=(clave in st.session_state.completadas),
@@ -512,7 +526,8 @@ elif vista == "leccion":
     else:
         st.session_state.completadas.discard(clave)
 
-    p_col, n_col = st.columns(2)
+    st.write("")
+    p_col, n_col = st.columns(2, gap="large")
     with p_col:
         if st.button("← Anterior", key="btn_prev", disabled=(leccion_idx == 0), use_container_width=True):
             _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=leccion_idx - 1)

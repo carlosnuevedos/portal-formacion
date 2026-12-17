@@ -175,4 +175,57 @@ CURSOS = {
             "titulo": "1.6 Modificar pallets compactados y etiquetas",
             "duracion": "4:02",
             "tipo": "drive",
-            "url": "16ZVJQoEZhVXP7ytxMK9FotGmuKA
+            "url": "16ZVJQoEZhVXP7ytxMK9FotGmuKAa6u5s",
+            "descripcion": "Ajustes en Systore e impresión/actualización de etiquetas en PalletLabel.",
+            "puntos_clave": [
+                "Modificar cantidades en Systore.",
+                "Generar e imprimir la nueva etiqueta en PalletLabel.",
+            ],
+        },
+        {
+            "id": "1.7",
+            "titulo": "1.7 Rechazo",
+            "duracion": "1:03",
+            "tipo": "drive",
+            "url": "1MICyJqGwbmcf-vsncaAg9y9cxRa45Sxr",
+            "descripcion": "Qué hacer cuando un pallet debe ser rechazado durante la compactación.",
+            "puntos_clave": [
+                "Registrar el motivo del rechazo.",
+                "Mover el pallet a la zona designada.",
+            ],
+        },
+        {
+            "id": "1.8",
+            "titulo": "1.8 Hoja Control de Compactación",
+            "duracion": "1:27",
+            "tipo": "drive",
+            "url": "1ytUTXpzBgMaHG9pm0F_EcU60cHxyHPIf",
+            "descripcion": "Cómo rellenar correctamente el registro en la hoja de control.",
+            "puntos_clave": [
+                "Anotar fecha, turno y pallets compactados.",
+            ],
+        },
+        {
+            "id": "1.9",
+            "titulo": "1.9 Resumen: Visión global",
+            "duracion": "1:51",
+            "tipo": "drive",
+            "url": "1wHLSOidwgmVd-hTsbJxQ6Wf6qI8P5UoQ",
+            "descripcion": "Repaso general de todo el flujo de trabajo de principio a fin.",
+            "puntos_clave": [
+                "Resumen del flujo Systore + PalletLabel + Hoja de control.",
+            ],
+        },
+    ]
+}
+
+# --- ESTADO DE SESIÓN ---
+if "completadas" not in st.session_state:
+    st.session_state.completadas = set()
+if "idx_leccion" not in st.session_state:
+    st.session_state.idx_leccion = 0
+
+# --- BARRA LATERAL ---
+with st.sidebar:
+    st.markdown("### 📚 Módulos de Formación")
+    modulo_seleccionado = st.selectbox("Selecciona un módulo:",

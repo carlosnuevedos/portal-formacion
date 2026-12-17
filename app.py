@@ -121,7 +121,7 @@ CURSOS = {
         {
             "id": "1.6",
             "titulo": "1.6 Modificar pallets compactados y etiquetas",
-            "duracion": "4:02,
+            "duracion": "4:02",
             "tipo": "drive",
             "url": "16ZVJQoEZhVXP7ytxMK9FotGmuKAa6u5s",
             "descripcion": "Ajustes en Systore e impresión/actualización de etiquetas en PalletLabel.",

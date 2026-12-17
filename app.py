@@ -1,4 +1,5 @@
 from pathlib import Path
+import time
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -24,15 +25,15 @@ MODULOS = [
         "estado": "Activo",
         "lecciones": [
             {"id": "1", "titulo": "1. Introducción a compactación", "duracion": "1:07", "tipo": "vimeo", "url": "1256321902"},
-            {"id": "1.1", "titulo": "1.1 Acceder a compartimentos", "duracion": "", "tipo": "vimeo", "url": "1256325719"},
-            {"id": "1.2", "titulo": "1.2 Aplicar filtros", "duracion": "", "tipo": "vimeo", "url": "1256325707"},
-            {"id": "1.3", "titulo": "1.3 Pedir pallets a la bahía 1149", "duracion": "", "tipo": "vimeo", "url": "1256325709"},
-            {"id": "1.4", "titulo": "1.4 Revisar lo que viene a la bahía 1149", "duracion": "", "tipo": "vimeo", "url": "1256325700"},
-            {"id": "1.5", "titulo": "1.5 Pasillo 1104", "duracion": "", "tipo": "vimeo", "url": "1256325708"},
-            {"id": "1.6", "titulo": "1.6 Modificar pallets compactados y etiquetas", "duracion": "", "tipo": "vimeo", "url": "1256325689"},
-            {"id": "1.7", "titulo": "1.7 Rechazo", "duracion": "", "tipo": "vimeo", "url": "1256325688"},
-            {"id": "1.8", "titulo": "1.8 Hoja Control de compactación", "duracion": "", "tipo": "vimeo", "url": "1256325690"},
-            {"id": "1.9", "titulo": "1.9 Resumen Visión Global", "duracion": "", "tipo": "vimeo", "url": "1256325687"},
+            {"id": "1.1", "titulo": "1.1 Acceder a compartimentos", "duracion": "0:19", "tipo": "vimeo", "url": "1256325719"},
+            {"id": "1.2", "titulo": "1.2 Aplicar filtros", "duracion": "4:56", "tipo": "vimeo", "url": "1256325707"},
+            {"id": "1.3", "titulo": "1.3 Pedir pallets a la bahía 1149", "duracion": "2:17", "tipo": "vimeo", "url": "1256325709"},
+            {"id": "1.4", "titulo": "1.4 Revisar lo que viene a la bahía 1149", "duracion": "1:01", "tipo": "vimeo", "url": "1256325700"},
+            {"id": "1.5", "titulo": "1.5 Pasillo 1104", "duracion": "2:23", "tipo": "vimeo", "url": "1256325708"},
+            {"id": "1.6", "titulo": "1.6 Modificar pallets compactados y etiquetas", "duracion": "4:02", "tipo": "vimeo", "url": "1256325689"},
+            {"id": "1.7", "titulo": "1.7 Rechazo", "duracion": "1:03", "tipo": "vimeo", "url": "1256325688"},
+            {"id": "1.8", "titulo": "1.8 Hoja Control de compactación", "duracion": "1:27", "tipo": "vimeo", "url": "1256325690"},
+            {"id": "1.9", "titulo": "1.9 Resumen Visión Global", "duracion": "1:51", "tipo": "vimeo", "url": "1256325687"},
         ],
     },
 ]
@@ -225,7 +226,7 @@ st.markdown(
             margin-bottom: 1.2rem;
         }
 
-        /* Botones: evitar estado azul claro pegado tras toque en móvil */
+        /* Evitar que el botón se quede en azul claro tras tocar en móvil */
         .stButton > button,
         .stButton > button:focus,
         .stButton > button:focus-visible,
@@ -279,6 +280,19 @@ st.markdown(
 def _extraer_vimeo_id(valor: str) -> str:
     valor = valor.strip().split("?")[0].rstrip("/")
     return valor.split("/")[-1]
+
+
+def _parsear_duracion_seg(leccion: dict) -> int:
+    if leccion.get("duracion_seg"):
+        return int(leccion["duracion_seg"])
+    texto = (leccion.get("duracion") or "").strip()
+    if ":" in texto:
+        partes = texto.split(":")
+        try:
+            return int(partes[0]) * 60 + int(partes[1])
+        except ValueError:
+            return 0
+    return 0
 
 
 def _render_logo() -> None:
@@ -342,6 +356,8 @@ def _init_state() -> None:
     st.session_state.setdefault("modulo_idx", 0)
     st.session_state.setdefault("leccion_idx", 0)
     st.session_state.setdefault("completadas", set())
+    st.session_state.setdefault("tiempo_acumulado", {})
+    st.session_state.setdefault("ultimo_tick", {})
 
 
 def _ir_a_vista(vista: str, modulo_idx: int | None = None, leccion_idx: int | None = None) -> None:
@@ -499,9 +515,11 @@ elif vista == "leccion":
     nav1, nav2 = st.columns(2, gap="large")
     with nav1:
         if st.button(f"← Temario {modulo['titulo']}", key="btn_to_mod", use_container_width=True):
+            st.session_state.ultimo_tick.pop(clave, None)
             _ir_a_vista("modulo", modulo_idx=modulo_idx)
     with nav2:
         if st.button("Acceder a la formación", key="btn_to_inicio", use_container_width=True):
+            st.session_state.ultimo_tick.pop(clave, None)
             _ir_a_vista("inicio")
 
     st.markdown(
@@ -514,6 +532,32 @@ elif vista == "leccion":
     )
 
     _render_video_vimeo(leccion["url"])
+
+    dur_seg = _parsear_duracion_seg(leccion)
+    umbral_seg = dur_seg * 0.8 if dur_seg > 0 else 0
+
+    ahora = time.monotonic()
+    prev_tick = st.session_state.ultimo_tick.get(clave)
+    if prev_tick is not None:
+        delta = max(0.0, min(ahora - prev_tick, 10.0))
+        st.session_state.tiempo_acumulado[clave] = (
+            st.session_state.tiempo_acumulado.get(clave, 0.0) + delta
+        )
+    st.session_state.ultimo_tick[clave] = ahora
+
+    acumulado = st.session_state.tiempo_acumulado.get(clave, 0.0)
+    cumplido_80 = (umbral_seg == 0) or (acumulado >= umbral_seg)
+
+    if cumplido_80 and clave not in st.session_state.completadas:
+        st.session_state.completadas.add(clave)
+        st.session_state[f"chk_{clave}"] = True
+
+    if umbral_seg > 0:
+        pct = min(acumulado / umbral_seg, 1.0)
+        st.progress(
+            pct,
+            text=f"Tiempo en lección: {int(acumulado)}s / objetivo 80% ({int(umbral_seg)}s)",
+        )
 
     marcado = st.checkbox(
         "Marcar esta lección como revisada",
@@ -529,15 +573,21 @@ elif vista == "leccion":
     p_col, n_col = st.columns(2, gap="large")
     with p_col:
         if st.button("← Anterior", key="btn_prev", disabled=(leccion_idx == 0), use_container_width=True):
+            st.session_state.ultimo_tick.pop(clave, None)
             _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=leccion_idx - 1)
     with n_col:
         if st.button(
             "Siguiente →",
             key="btn_next",
             type="primary",
-            disabled=(leccion_idx >= len(lecciones) - 1),
+            disabled=(leccion_idx >= len(lecciones) - 1) or (not cumplido_80),
             use_container_width=True,
         ):
+            st.session_state.ultimo_tick.pop(clave, None)
             _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=leccion_idx + 1)
 
     st.markdown("</div>", unsafe_allow_html=True)
+
+    if not cumplido_80 and leccion_idx < len(lecciones) - 1:
+        time.sleep(2.5)
+        st.rerun()

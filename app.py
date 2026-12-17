@@ -60,24 +60,6 @@ st.markdown(
         color: #1e293b;
     }
 
-    .drive-open-btn {
-        display: block;
-        width: 100%;
-        text-align: center;
-        background-color: #0b1f3a;
-        color: #ffffff !important;
-        text-decoration: none;
-        padding: 0.6rem 0.9rem;
-        border-radius: 8px;
-        font-size: 0.92rem;
-        font-weight: 600;
-        margin-bottom: 0.85rem;
-        border: 1px solid #1e3a5f;
-    }
-    .drive-open-btn:hover {
-        background-color: #163a63;
-    }
-
     /* Ajustes específicos para pantallas estrechas de móvil */
     @media (max-width: 768px) {
         .block-container {
@@ -304,34 +286,52 @@ elif leccion_actual["tipo"] == "drive":
         )
     else:
         embed_url = f"https://drive.google.com/file/d/{file_id}/preview"
-        view_url = f"https://drive.google.com/file/d/{file_id}/view"
         components.html(
             f"""
             <style>
                 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-                .box {{
+                .stage {{
                     width: 100%;
-                    height: 215px;
-                    border-radius: 10px;
+                    height: 210px;
                     overflow: hidden;
+                    border-radius: 10px;
                     background: #0b1f3a;
+                    position: relative;
+                }}
+                .scaler {{
+                    width: 640px;
+                    height: 360px;
+                    transform-origin: top left;
+                    transform: scale(0.56);
+                }}
+                @media (min-width: 450px) {{
+                    .scaler {{
+                        transform: scale(0.68);
+                    }}
+                }}
+                @media (min-width: 650px) {{
+                    .stage {{
+                        height: 360px;
+                    }}
+                    .scaler {{
+                        transform: scale(1);
+                    }}
                 }}
                 iframe {{
-                    width: 100%;
-                    height: 100%;
+                    width: 640px;
+                    height: 360px;
                     border: 0;
+                    display: block;
                 }}
             </style>
-            <div class="box">
-                <iframe src="{embed_url}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            <div class="stage">
+                <div class="scaler">
+                    <iframe src="{embed_url}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                </div>
             </div>
             """,
             height=225,
             scrolling=False,
-        )
-        st.markdown(
-            f'<a class="drive-open-btn" href="{view_url}" target="_blank">🎬 Ver vídeo en Google Drive (recomendado en móvil)</a>',
-            unsafe_allow_html=True,
         )
 
 # --- BOTONES ANTERIOR / SIGUIENTE ---

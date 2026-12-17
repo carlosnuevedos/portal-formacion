@@ -60,6 +60,24 @@ st.markdown(
         color: #1e293b;
     }
 
+    .drive-open-btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        background-color: #0b1f3a;
+        color: #ffffff !important;
+        text-decoration: none;
+        padding: 0.6rem 0.9rem;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        font-weight: 600;
+        margin-bottom: 0.85rem;
+        border: 1px solid #1e3a5f;
+    }
+    .drive-open-btn:hover {
+        background-color: #163a63;
+    }
+
     /* Ajustes específicos para pantallas estrechas de móvil */
     @media (max-width: 768px) {
         .block-container {
@@ -78,10 +96,9 @@ st.markdown(
             font-size: 1.15rem !important;
         }
         div.stButton > button {
-            padding-left: 0.5rem;
-            padding-right: 0.5rem;
-            font-size: 0.9rem;
-            white-space: nowrap;
+            padding-left: 0.45rem;
+            padding-right: 0.45rem;
+            font-size: 0.88rem;
         }
     }
     </style>
@@ -275,7 +292,7 @@ if nuevo_titulo != leccion_actual["titulo"]:
 st.subheader(leccion_actual["titulo"])
 st.caption(f"⏱️ Duración estimada: {leccion_actual['duracion']}")
 
-# --- REPRODUCTOR DE VÍDEO RESPONSIVE ---
+# --- REPRODUCTOR DE VÍDEO ---
 if leccion_actual["tipo"] == "youtube":
     st.video(leccion_actual["url"])
 elif leccion_actual["tipo"] == "drive":
@@ -287,35 +304,34 @@ elif leccion_actual["tipo"] == "drive":
         )
     else:
         embed_url = f"https://drive.google.com/file/d/{file_id}/preview"
+        view_url = f"https://drive.google.com/file/d/{file_id}/view"
         components.html(
             f"""
             <style>
-                * {{
-                    box-sizing: border-box;
-                    margin: 0;
-                    padding: 0;
-                }}
-                .wrapper {{
+                * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+                .box {{
                     width: 100%;
-                    aspect-ratio: 16 / 9;
+                    height: 215px;
                     border-radius: 10px;
                     overflow: hidden;
-                    background-color: #0b1f3a;
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+                    background: #0b1f3a;
                 }}
                 iframe {{
                     width: 100%;
                     height: 100%;
                     border: 0;
-                    display: block;
                 }}
             </style>
-            <div class="wrapper">
+            <div class="box">
                 <iframe src="{embed_url}" allow="autoplay; fullscreen" allowfullscreen></iframe>
             </div>
             """,
-            height=230,
+            height=225,
             scrolling=False,
+        )
+        st.markdown(
+            f'<a class="drive-open-btn" href="{view_url}" target="_blank">🎬 Ver vídeo en Google Drive (recomendado en móvil)</a>',
+            unsafe_allow_html=True,
         )
 
 # --- BOTONES ANTERIOR / SIGUIENTE ---

@@ -1,5 +1,4 @@
 from pathlib import Path
-from PIL import Image
 import streamlit as st
 import streamlit.components.v1 as components
 
@@ -7,7 +6,7 @@ TITULO_PORTAL = "FORMACIÓN PERSAN SILO 1ª PLANTA"
 LOGO_FILENAME = "AZENTIS-SIN-FONDO.png"
 
 _logo_file = Path(LOGO_FILENAME)
-_page_icon = Image.open(_logo_file) if _logo_file.exists() else "📦"
+_page_icon = str(_logo_file) if _logo_file.exists() else "📦"
 
 st.set_page_config(
     page_title=TITULO_PORTAL,
@@ -36,7 +35,6 @@ MODULOS = [
             {"id": "1.9", "titulo": "1.9 Resumen Visión Global", "duracion": "", "tipo": "vimeo", "url": "1256325687"},
         ],
     },
-    # Añade aquí futuras secciones con la misma estructura.
 ]
 
 st.markdown(
@@ -46,9 +44,9 @@ st.markdown(
 
         html, body, [class*="css"] {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Fondo claro para resaltar el logo de la empresa */
         .stApp {
             background:
                 radial-gradient(circle at 10% 6%, rgba(14, 165, 233, 0.14), transparent 36%),
@@ -63,13 +61,11 @@ st.markdown(
             padding-bottom: 4rem;
         }
 
-        /* Más separación horizontal y vertical entre columnas/ventanas */
         [data-testid="stHorizontalBlock"] {
             gap: 1.4rem;
             margin-bottom: 1.1rem;
         }
 
-        /* Cabecera clara con contraste limpio */
         .portal-banner {
             display: flex;
             align-items: center;
@@ -110,7 +106,6 @@ st.markdown(
             white-space: nowrap;
         }
 
-        /* Ventana principal "Acceder a la formación" */
         .access-shell {
             background: rgba(255, 255, 255, 0.86);
             backdrop-filter: blur(12px);
@@ -142,7 +137,6 @@ st.markdown(
             margin: 4px 0 0 0;
         }
 
-        /* Tarjetas flotantes de sección */
         .section-card {
             background: #ffffff;
             border: 1px solid rgba(2, 132, 199, 0.22);
@@ -150,12 +144,6 @@ st.markdown(
             padding: 22px 24px;
             margin-bottom: 1.15rem;
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-            transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-        }
-        .section-card:hover {
-            transform: translateY(-3px);
-            border-color: #0284c7;
-            box-shadow: 0 16px 32px rgba(2, 132, 199, 0.14);
         }
         .section-card.locked {
             background: #f8fafc;
@@ -201,7 +189,6 @@ st.markdown(
             margin: 0 0 12px 0;
         }
 
-        /* Filas de temario */
         .lesson-row {
             display: flex;
             align-items: center;
@@ -229,7 +216,6 @@ st.markdown(
             white-space: nowrap;
         }
 
-        /* Reproductor */
         .player-shell {
             background: #ffffff;
             border: 1px solid #cbd5e1;
@@ -239,24 +225,37 @@ st.markdown(
             margin-bottom: 1.2rem;
         }
 
-        /* Botones */
-        .stButton > button {
+        /* Botones: evitar estado azul claro pegado tras toque en móvil */
+        .stButton > button,
+        .stButton > button:focus,
+        .stButton > button:focus-visible,
+        .stButton > button:active {
             border-radius: 12px !important;
             font-weight: 600 !important;
             border: 1px solid #cbd5e1 !important;
             background: #ffffff !important;
             color: #0f172a !important;
-            transition: all 0.16s ease !important;
+            outline: none !important;
+            box-shadow: none !important;
         }
-        .stButton > button:hover:not(:disabled) {
-            border-color: #0284c7 !important;
-            background: #f0f9ff !important;
-        }
-        .stButton > button[kind="primary"] {
+        .stButton > button[kind="primary"],
+        .stButton > button[kind="primary"]:focus,
+        .stButton > button[kind="primary"]:focus-visible,
+        .stButton > button[kind="primary"]:active {
             background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
             border: none !important;
             color: #ffffff !important;
             box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24) !important;
+        }
+        @media (hover: hover) {
+            .stButton > button:hover:not(:disabled) {
+                border-color: #0284c7 !important;
+                background: #f0f9ff !important;
+            }
+            .stButton > button[kind="primary"]:hover:not(:disabled) {
+                background: linear-gradient(135deg, #0369a1 0%, #075985 100%) !important;
+                color: #ffffff !important;
+            }
         }
 
         @media (max-width: 680px) {
@@ -339,7 +338,7 @@ def _render_video_vimeo(url: str) -> None:
 
 
 def _init_state() -> None:
-    st.session_state.setdefault("vista", "inicio")  # inicio | modulo | leccion
+    st.session_state.setdefault("vista", "inicio")
     st.session_state.setdefault("modulo_idx", 0)
     st.session_state.setdefault("leccion_idx", 0)
     st.session_state.setdefault("completadas", set())

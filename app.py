@@ -5,38 +5,100 @@ import streamlit.components.v1 as components
 st.set_page_config(
     page_title="Portal de Formación | Azentis",
     page_icon="🎓",
-    layout="wide",
-    initial_sidebar_state="expanded",
+    layout="centered",  # Mejor lectura en móvil y PC sin desbordar
+    initial_sidebar_state="collapsed",  # No tapa la pantalla en móvil al entrar
 )
 
-# --- ESTILOS PERSONALIZADOS ---
+# --- ESTILOS RESPONSIVE (MÓVIL + PC) ---
 st.markdown(
     """
     <style>
+    /* Reducir márgenes laterales en móvil */
+    .block-container {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+        max-width: 900px;
+    }
+
     .main-header {
         background: linear-gradient(90deg, #0b1f3a 0%, #163a63 100%);
-        padding: 1.2rem 1.8rem;
+        padding: 1rem 1.2rem;
         border-radius: 12px;
-        border-left: 6px solid #f59e0b;
+        border-left: 5px solid #f59e0b;
         color: white;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.2rem;
     }
     .main-header h1 {
         margin: 0;
-        font-size: 1.8rem;
+        font-size: 1.45rem;
         color: #ffffff;
+        line-height: 1.2;
     }
     .main-header p {
-        margin: 0.3rem 0 0 0;
+        margin: 0.25rem 0 0 0;
         color: #cbd5e1;
-        font-size: 0.95rem;
+        font-size: 0.85rem;
     }
+
+    /* Contenedor de vídeo 16:9 adaptable a cualquier pantalla */
+    .video-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%; /* Relación 16:9 */
+        height: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        background-color: #0b1f3a;
+        margin-bottom: 1rem;
+    }
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
     .lesson-card {
         background-color: #f8fafc;
         border: 1px solid #e2e8f0;
         border-radius: 10px;
-        padding: 1.2rem;
-        margin-top: 1rem;
+        padding: 1rem;
+        margin-top: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .lesson-card h4 {
+        margin-top: 0;
+        margin-bottom: 0.4rem;
+        font-size: 1.05rem;
+    }
+    .lesson-card p {
+        margin-bottom: 0;
+        font-size: 0.95rem;
+        color: #1e293b;
+    }
+
+    /* Ajustes específicos para pantallas de móvil */
+    @media (max-width: 768px) {
+        .block-container {
+            padding-top: 1rem;
+            padding-left: 0.7rem;
+            padding-right: 0.7rem;
+        }
+        .main-header {
+            padding: 0.85rem 1rem;
+            margin-bottom: 1rem;
+        }
+        .main-header h1 {
+            font-size: 1.25rem;
+        }
+        h3 {
+            font-size: 1.15rem !important;
+        }
     }
     </style>
     """,
@@ -64,7 +126,7 @@ CURSOS = {
             "titulo": "1.1 Acceder a compartimentos",
             "duracion": "0:19",
             "tipo": "drive",
-            "url": "1YI8KG9wBHI4iczIsG_xOCxf0QRy5ACyC",  # Sustituir por tu enlace
+            "url": "1YI8KG9wBHI4iczIsG_xOCxf0QRy5ACyC",
             "descripcion": "Cómo acceder a ver el stock.",
             "puntos_clave": [
                 "Entrar en la pantalla de compactación.",
@@ -167,6 +229,12 @@ CURSOS = {
     ]
 }
 
+# --- ESTADO DE SESIÓN ---
+if "completadas" not in st.session_state:
+    st.session_state.completadas = set()
+if "idx_leccion" not in st.session_state:
+    st.session_state.idx_leccion = 0
+
 # --- BARRA LATERAL ---
 with st.sidebar:
     # Si pones tu logo en assets/logo.png, descomenta la siguiente línea:
@@ -175,7 +243,6 @@ with st.sidebar:
     modulo_seleccionado = st.selectbox("Selecciona un módulo:", list(CURSOS.keys()))
     lecciones = CURSOS[modulo_seleccionado]
 
-    # Buscador rápido dentro del módulo
     filtro = st.text_input("🔎 Buscar lección...", placeholder="Ej: 1149, etiquetas...")
     if filtro:
         lecciones_filtradas = [
@@ -190,20 +257,19 @@ with st.sidebar:
         st.stop()
 
     titulos = [l["titulo"] for l in lecciones_filtradas]
-    titulo_elegido = st.radio("Lecciones disponibles:", titulos)
-    leccion_actual = next(l for l in lecciones_filtradas if l["titulo"] == titulo_elegido)
+    idx_seguro = min(st.session_state.idx_leccion, len(titulos) - 1)
+    titulo_elegido = st.radio("Lecciones disponibles:", titulos, index=idx_seguro)
+    st.session_state.idx_leccion = titulos.index(titulo_elegido)
 
     st.divider()
-    # Seguimiento de progreso en la sesión
-    if "completadas" not in st.session_state:
-        st.session_state.completadas = set()
-
     total_lecciones = sum(len(v) for v in CURSOS.values())
     progreso = len(st.session_state.completadas) / total_lecciones if total_lecciones else 0
     st.caption(f"Progreso en esta sesión: **{len(st.session_state.completadas)} / {total_lecciones}**")
     st.progress(progreso)
 
-# --- CONTENIDO PRINCIPAL ---
+leccion_actual = lecciones_filtradas[st.session_state.idx_leccion]
+
+# --- ENCABEZADO ---
 st.markdown(
     f"""
     <div class="main-header">
@@ -214,10 +280,21 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+# Selector desplegable visible directamente en la pantalla (muy cómodo en móvil)
+nuevo_titulo = st.selectbox(
+    "Ir a la lección:",
+    titulos,
+    index=st.session_state.idx_leccion,
+    label_visibility="collapsed",
+)
+if nuevo_titulo != leccion_actual["titulo"]:
+    st.session_state.idx_leccion = titulos.index(nuevo_titulo)
+    st.rerun()
+
 st.subheader(leccion_actual["titulo"])
 st.caption(f"⏱️ Duración estimada: {leccion_actual['duracion']}")
 
-# --- REPRODUCTOR DE VÍDEO ---
+# --- REPRODUCTOR DE VÍDEO RESPONSIVE 16:9 ---
 if leccion_actual["tipo"] == "youtube":
     st.video(leccion_actual["url"])
 elif leccion_actual["tipo"] == "drive":
@@ -229,45 +306,50 @@ elif leccion_actual["tipo"] == "drive":
         )
     else:
         embed_url = f"https://drive.google.com/file/d/{file_id}/preview"
-        components.html(
+        st.markdown(
             f"""
-            <iframe src="{embed_url}"
-                    width="100%" height="500"
-                    style="border:none; border-radius:10px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);"
-                    allow="autoplay; fullscreen">
-            </iframe>
+            <div class="video-container">
+                <iframe src="{embed_url}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+            </div>
             """,
-            height=515,
+            unsafe_allow_html=True,
         )
 
-# --- DESCRIPCIÓN Y PUNTOS CLAVE ---
-col1, col2 = st.columns([2, 1])
-
-with col1:
-    st.markdown(
-        f"""
-        <div class="lesson-card">
-            <h4 style="margin-top:0;">📝 Descripción</h4>
-            <p>{leccion_actual['descripcion']}</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-with col2:
-    st.markdown("#### ✅ Puntos clave")
-    for punto in leccion_actual["puntos_clave"]:
-        st.markdown(f"- {punto}")
-
-    st.write("")
-    ya_vista = leccion_actual["id"] in st.session_state.completadas
-    if st.button(
-        "✓ Lección completada" if ya_vista else "Marcar como completada",
-        type="secondary" if ya_vista else "primary",
-        use_container_width=True,
-    ):
-        if ya_vista:
-            st.session_state.completadas.remove(leccion_actual["id"])
-        else:
-            st.session_state.completadas.add(leccion_actual["id"])
+# --- BOTONES ANTERIOR / SIGUIENTE (COMODIDAD EN MÓVIL) ---
+nav_col1, nav_col2 = st.columns(2)
+with nav_col1:
+    if st.button("⬅️ Anterior", disabled=(st.session_state.idx_leccion == 0), use_container_width=True):
+        st.session_state.idx_leccion -= 1
         st.rerun()
+with nav_col2:
+    if st.button("Siguiente ➡️", disabled=(st.session_state.idx_leccion >= len(titulos) - 1), use_container_width=True):
+        st.session_state.idx_leccion += 1
+        st.rerun()
+
+# --- DESCRIPCIÓN Y PUNTOS CLAVE ---
+st.markdown(
+    f"""
+    <div class="lesson-card">
+        <h4>📝 Descripción</h4>
+        <p>{leccion_actual['descripcion']}</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown("#### ✅ Puntos clave")
+for punto in leccion_actual["puntos_clave"]:
+    st.markdown(f"- {punto}")
+
+st.write("")
+ya_vista = leccion_actual["id"] in st.session_state.completadas
+if st.button(
+    "✓ Lección completada" if ya_vista else "Marcar como completada",
+    type="secondary" if ya_vista else "primary",
+    use_container_width=True,
+):
+    if ya_vista:
+        st.session_state.completadas.remove(leccion_actual["id"])
+    else:
+        st.session_state.completadas.add(leccion_actual["id"])
+    st.rerun()

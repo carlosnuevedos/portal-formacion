@@ -369,6 +369,11 @@ st.markdown(
             margin-bottom: 1.0rem;
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
         }
+        .section-card.locked {
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            box-shadow: none;
+        }
         .quiz-float-launcher {
             position: sticky;
             top: 4.5rem;
@@ -412,6 +417,11 @@ st.markdown(
             background: #dcfce7;
             color: #15803d;
             border: 1px solid #86efac;
+        }
+        .section-badge.muted {
+            background: #e2e8f0;
+            color: #475569;
+            border-color: #cbd5e1;
         }
         .section-title {
             font-size: 1.24rem;
@@ -600,6 +610,7 @@ def _init_state() -> None:
     st.session_state.setdefault("quiz_idx", 0)
     st.session_state.setdefault("quiz_respuestas", {})
     st.session_state.setdefault("quiz_pantalla", "pregunta")  # "pregunta" | "correccion"
+    st.session_state.setdefault("quiz_modal_abierto", False)
 
 
 def _reiniciar_cuestionario() -> None:
@@ -608,6 +619,11 @@ def _reiniciar_cuestionario() -> None:
     st.session_state.quiz_pantalla = "pregunta"
     for i in range(len(CUESTIONARIO_COMPACTACION)):
         st.session_state.pop(f"dlg_radio_{i}", None)
+
+
+def _abrir_modal_cuestionario() -> None:
+    st.session_state.quiz_modal_abierto = True
+    st.rerun()
 
 
 @st.dialog("Cuestionario compactación", width="large")
@@ -636,19 +652,29 @@ def _modal_cuestionario_compactacion() -> None:
                 st.caption(item["tip"])
 
         st.write("")
-        if st.button("Reintentar", key="dlg_retry", type="primary", use_container_width=True):
-            _reiniciar_cuestionario()
-            st.rerun()
+        c_retry, c_close = st.columns(2, gap="medium")
+        with c_retry:
+            if st.button("Reintentar", key="dlg_retry", type="primary", use_container_width=True):
+                _reiniciar_cuestionario()
+                st.rerun()
+        with c_close:
+            if st.button("Cerrar", key="dlg_close_corr", use_container_width=True):
+                st.session_state.quiz_modal_abierto = False
+                st.rerun()
         return
 
     # Cabecera: Reiniciar arriba
-    top_l, top_r = st.columns([3.2, 1.3], gap="medium", vertical_alignment="center")
+    top_l, top_r, top_c = st.columns([2.6, 1.1, 0.9], gap="small", vertical_alignment="center")
     with top_l:
         respondidas = len(st.session_state.quiz_respuestas)
         st.caption(f"Pregunta {st.session_state.quiz_idx + 1} de {total_q} · {respondidas}/{total_q} respondidas")
     with top_r:
         if st.button("Reiniciar", key="dlg_reset_top", use_container_width=True):
             _reiniciar_cuestionario()
+            st.rerun()
+    with top_c:
+        if st.button("Cerrar", key="dlg_close_top", use_container_width=True):
+            st.session_state.quiz_modal_abierto = False
             st.rerun()
 
     q_idx = st.session_state.quiz_idx
@@ -709,7 +735,7 @@ def _render_quiz_launcher_card(total_lecciones: int, hechas_total: int) -> None:
         unsafe_allow_html=True,
     )
     if st.button("Abrir Cuestionario compactación", key="btn_open_quiz_modal", type="primary", use_container_width=True):
-        _modal_cuestionario_compactacion()
+        _abrir_modal_cuestionario()
 
 
 def _ir_a_vista(vista: str, modulo_idx: int | None = None, leccion_idx: int | None = None) -> None:
@@ -738,7 +764,7 @@ with st.sidebar:
     if st.button("Acceder a la formación", key="sb_inicio", use_container_width=True):
         _ir_a_vista("inicio")
     if st.button("Cuestionario compactación", key="sb_quiz", use_container_width=True):
-        _modal_cuestionario_compactacion()
+        _abrir_modal_cuestionario()
     st.divider()
     for m_i, mod in enumerate(MODULOS):
         if st.button(mod["titulo"], key=f"sb_mod_{m_i}", use_container_width=True):
@@ -798,6 +824,24 @@ if vista == "inicio":
     with col_quiz_win:
         _render_quiz_launcher_card(total_lecciones, hechas_total)
 
+    st.write("")
+    cols_futuro = st.columns(2, gap="large")
+    with cols_futuro[0]:
+        st.markdown(
+            """
+            <div class="section-card locked">
+                <div class="section-meta">
+                    <span class="section-code" style="color:#64748b;">MOD-FUTURO</span>
+                    <span class="section-badge muted">Próximamente</span>
+                </div>
+                <h3 class="section-title" style="color:#475569;">Nuevos módulos próximamente</h3>
+                <p class="section-sub">Añade más bloques en <code>MODULOS</code> conforme subas nuevos procedimientos.</p>
+                <div style="font-size:0.84rem; color:#64748b; margin-bottom:10px;">Pendiente de publicación</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     st.markdown("</div>", unsafe_allow_html=True)
 
 elif vista == "modulo":
@@ -812,7 +856,7 @@ elif vista == "modulo":
         st.progress(hechas_mod / max(len(lecciones), 1), text=f"{modulo['titulo']} · {hechas_mod}/{len(lecciones)} completadas")
     with c_quiz:
         if st.button("Cuestionario compactación", key="btn_quiz_from_mod", use_container_width=True):
-            _modal_cuestionario_compactacion()
+            _abrir_modal_cuestionario()
 
     st.markdown(
         f"""
@@ -867,7 +911,7 @@ elif vista == "leccion":
             _ir_a_vista("inicio")
     with nav3:
         if st.button("Cuestionario compactación", key="btn_quiz_from_lec", use_container_width=True):
-            _modal_cuestionario_compactacion()
+            _abrir_modal_cuestionario()
 
     st.markdown(
         f"""
@@ -931,3 +975,6 @@ elif vista == "leccion":
     if not cumplido_80 and leccion_idx < len(lecciones) - 1:
         time.sleep(2.5)
         st.rerun()
+
+if st.session_state.quiz_modal_abierto:
+    _modal_cuestionario_compactacion()

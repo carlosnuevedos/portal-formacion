@@ -280,14 +280,14 @@ st.markdown(
         }
 
         .block-container {
-            max-width: 1380px;
-            padding-top: 1.4rem;
+            max-width: 1180px;
+            padding-top: 1.5rem;
             padding-bottom: 4rem;
         }
 
         [data-testid="stHorizontalBlock"] {
-            gap: 1.25rem;
-            margin-bottom: 1.0rem;
+            gap: 1.35rem;
+            margin-bottom: 1.05rem;
         }
 
         .portal-banner {
@@ -301,7 +301,7 @@ st.markdown(
             backdrop-filter: blur(12px);
             border: 1px solid rgba(15, 23, 42, 0.10);
             box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
-            margin-bottom: 1.6rem;
+            margin-bottom: 1.8rem;
         }
         .portal-eyebrow {
             font-size: 0.75rem;
@@ -312,7 +312,7 @@ st.markdown(
             margin-bottom: 5px;
         }
         .portal-title {
-            font-size: clamp(1.3rem, 2.9vw, 2.15rem);
+            font-size: clamp(1.35rem, 3.0vw, 2.25rem);
             font-weight: 800;
             letter-spacing: -0.02em;
             color: #0f172a;
@@ -335,9 +335,9 @@ st.markdown(
             backdrop-filter: blur(12px);
             border: 1px solid rgba(15, 23, 42, 0.10);
             border-radius: 24px;
-            padding: 24px;
+            padding: 26px;
             box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
-            margin-bottom: 1.4rem;
+            margin-bottom: 1.6rem;
         }
         .access-top {
             display: flex;
@@ -346,35 +346,39 @@ st.markdown(
             justify-content: space-between;
             gap: 12px;
             padding-bottom: 16px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             border-bottom: 1px solid rgba(15, 23, 42, 0.10);
         }
         .access-heading {
-            font-size: 1.45rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: #0f172a;
             margin: 0;
         }
         .access-desc {
             color: #475569;
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             margin: 4px 0 0 0;
         }
 
-        /* Ventana flotante / panel lateral de cuestionario */
-        .quiz-float-card {
-            position: sticky;
-            top: 4.4rem;
-            background: rgba(255, 255, 255, 0.96);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(2, 132, 199, 0.28);
-            border-radius: 22px;
-            padding: 18px 20px;
-            box-shadow: 0 20px 44px rgba(15, 23, 42, 0.13);
-            max-height: calc(100vh - 5.6rem);
-            overflow-y: auto;
+        .section-card {
+            background: #ffffff;
+            border: 1px solid rgba(2, 132, 199, 0.22);
+            border-radius: 20px;
+            padding: 22px 24px;
+            margin-bottom: 1.0rem;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
         }
-        .quiz-badge-draft {
+        .quiz-float-launcher {
+            position: sticky;
+            top: 4.5rem;
+            background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 100%);
+            border: 1.5px solid rgba(2, 132, 199, 0.35);
+            border-radius: 22px;
+            padding: 22px 24px;
+            box-shadow: 0 18px 38px rgba(2, 132, 199, 0.14);
+        }
+        .quiz-pill-draft {
             display: inline-block;
             font-size: 0.7rem;
             font-weight: 800;
@@ -387,33 +391,12 @@ st.markdown(
             padding: 3px 9px;
             margin-bottom: 8px;
         }
-        .quiz-q-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin: 8px 0 10px 0;
-            line-height: 1.35;
-        }
-
-        .section-card {
-            background: #ffffff;
-            border: 1px solid rgba(2, 132, 199, 0.22);
-            border-radius: 20px;
-            padding: 20px 22px;
-            margin-bottom: 1.0rem;
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
-        }
-        .section-card.locked {
-            background: #f8fafc;
-            border: 1.5px dashed #cbd5e1;
-            box-shadow: none;
-        }
         .section-meta {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
         }
         .section-code {
             font-size: 0.74rem;
@@ -430,33 +413,28 @@ st.markdown(
             color: #15803d;
             border: 1px solid #86efac;
         }
-        .section-badge.muted {
-            background: #e2e8f0;
-            color: #475569;
-            border-color: #cbd5e1;
-        }
         .section-title {
-            font-size: 1.2rem;
+            font-size: 1.24rem;
             font-weight: 800;
             color: #0f172a;
             margin: 0 0 6px 0;
         }
         .section-sub {
-            font-size: 0.87rem;
+            font-size: 0.88rem;
             color: #475569;
-            margin: 0 0 10px 0;
+            margin: 0 0 12px 0;
         }
 
         .lesson-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 14px;
             background: #ffffff;
             border: 1px solid #cbd5e1;
-            border-radius: 14px;
-            padding: 12px 16px;
-            margin-bottom: 0.65rem;
+            border-radius: 15px;
+            padding: 14px 18px;
+            margin-bottom: 0.75rem;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
         .lesson-row.done {
@@ -466,10 +444,10 @@ st.markdown(
         .lesson-title {
             font-weight: 600;
             color: #0f172a;
-            font-size: 0.93rem;
+            font-size: 0.96rem;
         }
         .lesson-tag {
-            font-size: 0.77rem;
+            font-size: 0.78rem;
             color: #475569;
             white-space: nowrap;
         }
@@ -478,9 +456,9 @@ st.markdown(
             background: #ffffff;
             border: 1px solid #cbd5e1;
             border-radius: 20px;
-            padding: 14px;
+            padding: 16px;
             box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-            margin-bottom: 1.0rem;
+            margin-bottom: 1.2rem;
         }
 
         .stButton > button,
@@ -516,21 +494,19 @@ st.markdown(
         }
 
         @media (max-width: 900px) {
-            .quiz-float-card {
+            .quiz-float-launcher {
                 position: static;
-                max-height: none;
-                margin-top: 1.2rem;
             }
         }
         @media (max-width: 680px) {
             .portal-banner {
                 flex-direction: column;
                 align-items: flex-start;
-                padding: 16px;
-                margin-bottom: 1.2rem;
+                padding: 18px;
+                margin-bottom: 1.4rem;
             }
             .access-shell {
-                padding: 16px;
+                padding: 18px 16px;
                 border-radius: 18px;
             }
         }
@@ -560,7 +536,7 @@ def _parsear_duracion_seg(leccion: dict) -> int:
 
 def _render_logo() -> None:
     if _logo_file.exists():
-        st.image(str(_logo_file), width=128)
+        st.image(str(_logo_file), width=132)
     else:
         st.markdown(
             """
@@ -580,7 +556,7 @@ def _render_logo() -> None:
 
 def _render_header() -> None:
     st.markdown('<div class="portal-banner">', unsafe_allow_html=True)
-    col_logo, col_title, col_chip = st.columns([1.2, 5.6, 2.2], gap="large", vertical_alignment="center")
+    col_logo, col_title, col_chip = st.columns([1.3, 5.5, 2], gap="large", vertical_alignment="center")
     with col_logo:
         _render_logo()
     with col_title:
@@ -594,7 +570,7 @@ def _render_header() -> None:
     with col_chip:
         total_lecciones = sum(len(m["lecciones"]) for m in MODULOS)
         st.markdown(
-            f'<div style="text-align:right;"><span class="portal-chip">{len(MODULOS)} sección · {total_lecciones} vídeos · Test 20p</span></div>',
+            f'<div style="text-align:right;"><span class="portal-chip">{len(MODULOS)} sección · {total_lecciones} vídeos</span></div>',
             unsafe_allow_html=True,
         )
     st.markdown("</div>", unsafe_allow_html=True)
@@ -621,10 +597,119 @@ def _init_state() -> None:
     st.session_state.setdefault("completadas", set())
     st.session_state.setdefault("tiempo_acumulado", {})
     st.session_state.setdefault("ultimo_tick", {})
-    st.session_state.setdefault("quiz_abierto", True)
     st.session_state.setdefault("quiz_idx", 0)
     st.session_state.setdefault("quiz_respuestas", {})
-    st.session_state.setdefault("quiz_corregido", False)
+    st.session_state.setdefault("quiz_pantalla", "pregunta")  # "pregunta" | "correccion"
+
+
+def _reiniciar_cuestionario() -> None:
+    st.session_state.quiz_idx = 0
+    st.session_state.quiz_respuestas = {}
+    st.session_state.quiz_pantalla = "pregunta"
+    for i in range(len(CUESTIONARIO_COMPACTACION)):
+        st.session_state.pop(f"dlg_radio_{i}", None)
+
+
+@st.dialog("Cuestionario compactación", width="large")
+def _modal_cuestionario_compactacion() -> None:
+    total_q = len(CUESTIONARIO_COMPACTACION)
+
+    if st.session_state.quiz_pantalla == "correccion":
+        aciertos = sum(
+            1
+            for i, item in enumerate(CUESTIONARIO_COMPACTACION)
+            if st.session_state.quiz_respuestas.get(i) == item["ans"]
+        )
+        nota = (aciertos / total_q) * 10
+        st.markdown(f"### Corrección del test: {aciertos}/{total_q} ({nota:.1f}/10)")
+
+        for i, item in enumerate(CUESTIONARIO_COMPACTACION):
+            sel = st.session_state.quiz_respuestas.get(i)
+            ok = sel == item["ans"]
+            icon = "✅" if ok else "❌"
+            sel_txt = item["opts"][sel] if sel is not None else "Sin responder"
+            ok_txt = item["opts"][item["ans"]]
+            with st.expander(f"{icon} {item['q']}", expanded=not ok):
+                st.write(f"**Tu respuesta:** {sel_txt}")
+                if not ok:
+                    st.write(f"**Correcta:** {ok_txt}")
+                st.caption(item["tip"])
+
+        st.write("")
+        if st.button("Reintentar", key="dlg_retry", type="primary", use_container_width=True):
+            _reiniciar_cuestionario()
+            st.rerun()
+        return
+
+    # Cabecera: Reiniciar arriba
+    top_l, top_r = st.columns([3.2, 1.3], gap="medium", vertical_alignment="center")
+    with top_l:
+        respondidas = len(st.session_state.quiz_respuestas)
+        st.caption(f"Pregunta {st.session_state.quiz_idx + 1} de {total_q} · {respondidas}/{total_q} respondidas")
+    with top_r:
+        if st.button("Reiniciar", key="dlg_reset_top", use_container_width=True):
+            _reiniciar_cuestionario()
+            st.rerun()
+
+    q_idx = st.session_state.quiz_idx
+    pregunta = CUESTIONARIO_COMPACTACION[q_idx]
+
+    st.markdown(f"#### {pregunta['q']}")
+    prev_sel = st.session_state.quiz_respuestas.get(q_idx)
+    seleccion = st.radio(
+        "Selecciona una opción:",
+        options=list(range(len(pregunta["opts"]))),
+        format_func=lambda i: pregunta["opts"][i],
+        index=prev_sel if prev_sel is not None else 0,
+        key=f"dlg_radio_{q_idx}",
+    )
+    st.session_state.quiz_respuestas[q_idx] = seleccion
+
+    st.divider()
+
+    # Pie: Anterior y Siguiente abajo; Corregir test solo tras la pregunta 20
+    if q_idx < total_q - 1:
+        b_prev, b_next = st.columns(2, gap="large")
+        with b_prev:
+            if st.button("← Anterior", key="dlg_prev", disabled=(q_idx == 0), use_container_width=True):
+                st.session_state.quiz_idx = q_idx - 1
+                st.rerun()
+        with b_next:
+            if st.button("Siguiente →", key="dlg_next", type="primary", use_container_width=True):
+                st.session_state.quiz_idx = q_idx + 1
+                st.rerun()
+    else:
+        b_prev, b_grade = st.columns(2, gap="large")
+        with b_prev:
+            if st.button("← Anterior", key="dlg_prev_20", use_container_width=True):
+                st.session_state.quiz_idx = q_idx - 1
+                st.rerun()
+        with b_grade:
+            if st.button("Corregir test", key="dlg_grade_20", type="primary", use_container_width=True):
+                st.session_state.quiz_pantalla = "correccion"
+                st.rerun()
+
+
+def _render_quiz_launcher_card(total_lecciones: int, hechas_total: int) -> None:
+    st.markdown(
+        f"""
+        <div class="quiz-float-launcher">
+            <span class="quiz-pill-draft">En construcción · Sin bloqueo</span>
+            <div class="section-meta" style="margin-top:4px;">
+                <span class="section-code">EVALUACIÓN</span>
+                <span class="section-badge" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd;">20 preguntas</span>
+            </div>
+            <h3 class="section-title">Cuestionario compactación</h3>
+            <p class="section-sub">Abre el test en una ventana independiente con corrección final y reintento.</p>
+            <div style="font-size:0.84rem; color:#334155; font-weight:600; margin-bottom:10px;">
+                Vídeos revisados: {hechas_total}/{total_lecciones} (futuro bloqueo al completar los {total_lecciones})
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if st.button("Abrir Cuestionario compactación", key="btn_open_quiz_modal", type="primary", use_container_width=True):
+        _modal_cuestionario_compactacion()
 
 
 def _ir_a_vista(vista: str, modulo_idx: int | None = None, leccion_idx: int | None = None) -> None:
@@ -634,80 +719,6 @@ def _ir_a_vista(vista: str, modulo_idx: int | None = None, leccion_idx: int | No
     if leccion_idx is not None:
         st.session_state.leccion_idx = leccion_idx
     st.rerun()
-
-
-def _render_quiz_panel(total_lecciones: int, hechas_total: int) -> None:
-    st.markdown('<div class="quiz-float-card">', unsafe_allow_html=True)
-    st.markdown('<span class="quiz-badge-draft">En construcción · Sin bloqueo</span>', unsafe_allow_html=True)
-    st.markdown("### Cuestionario Compactación")
-    st.caption(
-        f"Vídeos revisados: {hechas_total}/{total_lecciones} "
-        f"(futuro bloqueo: completar los {total_lecciones})."
-    )
-
-    q_idx = st.session_state.quiz_idx
-    pregunta = CUESTIONARIO_COMPACTACION[q_idx]
-
-    c_prev, c_info, c_next = st.columns([1, 1.4, 1], gap="small")
-    with c_prev:
-        if st.button("←", key="q_prev", disabled=(q_idx == 0), use_container_width=True):
-            st.session_state.quiz_idx = q_idx - 1
-            st.rerun()
-    with c_info:
-        respondidas = len(st.session_state.quiz_respuestas)
-        st.markdown(
-            f"<div style='text-align:center;font-size:0.82rem;font-weight:700;padding-top:6px;'>{q_idx + 1}/20 · {respondidas} resp.</div>",
-            unsafe_allow_html=True,
-        )
-    with c_next:
-        if st.button("→", key="q_next", disabled=(q_idx >= len(CUESTIONARIO_COMPACTACION) - 1), use_container_width=True):
-            st.session_state.quiz_idx = q_idx + 1
-            st.rerun()
-
-    st.markdown(f"<div class='quiz-q-title'>{pregunta['q']}</div>", unsafe_allow_html=True)
-
-    prev_sel = st.session_state.quiz_respuestas.get(q_idx)
-    seleccion = st.radio(
-        "Elige una opción:",
-        options=list(range(len(pregunta["opts"]))),
-        format_func=lambda i: pregunta["opts"][i],
-        index=prev_sel if prev_sel is not None else 0,
-        key=f"quiz_radio_{q_idx}",
-    )
-    st.session_state.quiz_respuestas[q_idx] = seleccion
-
-    if st.session_state.quiz_corregido:
-        es_ok = seleccion == pregunta["ans"]
-        if es_ok:
-            st.success(f"Correcta. {pregunta['tip']}")
-        else:
-            correcta_txt = pregunta["opts"][pregunta["ans"]]
-            st.error(f"Incorrecta. Correcta: {correcta_txt} — {pregunta['tip']}")
-
-    st.write("")
-    b1, b2 = st.columns(2, gap="small")
-    with b1:
-        if st.button("Corregir test", key="q_grade", type="primary", use_container_width=True):
-            st.session_state.quiz_corregido = True
-            st.rerun()
-    with b2:
-        if st.button("Reiniciar", key="q_reset", use_container_width=True):
-            st.session_state.quiz_respuestas = {}
-            st.session_state.quiz_corregido = False
-            st.session_state.quiz_idx = 0
-            st.rerun()
-
-    if st.session_state.quiz_corregido:
-        aciertos = sum(
-            1
-            for i, item in enumerate(CUESTIONARIO_COMPACTACION)
-            if st.session_state.quiz_respuestas.get(i) == item["ans"]
-        )
-        nota = (aciertos / len(CUESTIONARIO_COMPACTACION)) * 10
-        st.divider()
-        st.markdown(f"**Resultado:** {aciertos}/20 aciertos (**{nota:.1f}/10**)")
-
-    st.markdown("</div>", unsafe_allow_html=True)
 
 
 _init_state()
@@ -726,6 +737,8 @@ with st.sidebar:
     st.markdown(f"### {TITULO_PORTAL}")
     if st.button("Acceder a la formación", key="sb_inicio", use_container_width=True):
         _ir_a_vista("inicio")
+    if st.button("Cuestionario compactación", key="sb_quiz", use_container_width=True):
+        _modal_cuestionario_compactacion()
     st.divider()
     for m_i, mod in enumerate(MODULOS):
         if st.button(mod["titulo"], key=f"sb_mod_{m_i}", use_container_width=True):
@@ -736,213 +749,185 @@ with st.sidebar:
         if st.button(f"{mark}{lec['titulo']}", key=f"sb_lec_{modulo_idx}_{l_i}", use_container_width=True):
             _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=l_i)
 
-# Barra superior para mostrar/ocultar la ventana flotante del cuestionario
-t_col1, t_col2 = st.columns([4.5, 1.5], gap="small", vertical_alignment="center")
-with t_col1:
-    st.caption(f"Progreso global de vídeos: {hechas_total}/{total_lecciones}")
-with t_col2:
-    etiqueta_quiz = "Ocultar cuestionario" if st.session_state.quiz_abierto else "Abrir cuestionario"
-    if st.button(etiqueta_quiz, key="btn_toggle_quiz", use_container_width=True):
-        st.session_state.quiz_abierto = not st.session_state.quiz_abierto
-        st.rerun()
-
-if st.session_state.quiz_abierto:
-    col_form, col_quiz = st.columns([1.42, 0.92], gap="large")
-else:
-    col_form = st.container()
-    col_quiz = None
-
-with col_form:
-    if vista == "inicio":
-        st.markdown(
-            f"""
-            <div class="access-shell">
-                <div class="access-top">
-                    <div>
-                        <div class="portal-eyebrow">Azentis Logística</div>
-                        <h2 class="access-heading">Acceder a la formación</h2>
-                        <p class="access-desc">Elige una sección operativa para abrir su temario y reproducir los vídeos.</p>
-                    </div>
-                    <span class="portal-chip">Progreso: {hechas_total}/{total_lecciones}</span>
+if vista == "inicio":
+    st.markdown(
+        f"""
+        <div class="access-shell">
+            <div class="access-top">
+                <div>
+                    <div class="portal-eyebrow">Azentis Logística</div>
+                    <h2 class="access-heading">Acceder a la formación</h2>
+                    <p class="access-desc">Elige una sección operativa o abre el cuestionario en ventana independiente.</p>
                 </div>
-            """,
-            unsafe_allow_html=True,
+                <span class="portal-chip">Progreso global: {hechas_total}/{total_lecciones}</span>
+            </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    col_mod, col_quiz_win = st.columns([1.25, 1.0], gap="large")
+    for idx, mod in enumerate(MODULOS):
+        hechas_mod = sum(
+            1 for lec in mod["lecciones"] if f"{mod['id']}:{lec['id']}" in st.session_state.completadas
         )
-
-        cols = st.columns(2, gap="medium")
-        for idx, mod in enumerate(MODULOS):
-            hechas_mod = sum(
-                1 for lec in mod["lecciones"] if f"{mod['id']}:{lec['id']}" in st.session_state.completadas
-            )
-            with cols[idx % 2]:
-                st.markdown(
-                    f"""
-                    <div class="section-card">
-                        <div class="section-meta">
-                            <span class="section-code">{mod['codigo']}</span>
-                            <span class="section-badge">{mod['estado']}</span>
-                        </div>
-                        <h3 class="section-title">{mod['titulo']}</h3>
-                        <p class="section-sub">{mod['subtitulo']}</p>
-                        <div style="font-size:0.84rem; color:#334155; font-weight:600; margin-bottom:10px;">
-                            {len(mod['lecciones'])} lecciones · {hechas_mod} revisadas
-                        </div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-                if st.button(
-                    f"Abrir {mod['titulo']}",
-                    key=f"btn_abrir_{idx}",
-                    type="primary",
-                    use_container_width=True,
-                ):
-                    _ir_a_vista("modulo", modulo_idx=idx)
-
-        with cols[len(MODULOS) % 2]:
+        with col_mod:
             st.markdown(
-                """
-                <div class="section-card locked">
+                f"""
+                <div class="section-card">
                     <div class="section-meta">
-                        <span class="section-code" style="color:#64748b;">MOD-FUTURO</span>
-                        <span class="section-badge muted">Próximamente</span>
+                        <span class="section-code">{mod['codigo']}</span>
+                        <span class="section-badge">{mod['estado']}</span>
                     </div>
-                    <h3 class="section-title" style="color:#475569;">Nueva sección</h3>
-                    <p class="section-sub">Añade más bloques en <code>MODULOS</code> conforme subas nuevos procedimientos.</p>
-                    <div style="font-size:0.84rem; color:#64748b; margin-bottom:10px;">Pendiente de publicación</div>
+                    <h3 class="section-title">{mod['titulo']}</h3>
+                    <p class="section-sub">{mod['subtitulo']}</p>
+                    <div style="font-size:0.84rem; color:#334155; font-weight:600; margin-bottom:10px;">
+                        {len(mod['lecciones'])} lecciones · {hechas_mod} revisadas
+                    </div>
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
-
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    elif vista == "modulo":
-        c_back, c_prog = st.columns([1.5, 3.5], gap="medium", vertical_alignment="center")
-        with c_back:
-            if st.button("← Formación", key="btn_back_inicio", use_container_width=True):
-                _ir_a_vista("inicio")
-        with c_prog:
-            hechas_mod = sum(
-                1 for lec in lecciones if f"{modulo['id']}:{lec['id']}" in st.session_state.completadas
-            )
-            st.progress(hechas_mod / max(len(lecciones), 1), text=f"{modulo['titulo']} · {hechas_mod}/{len(lecciones)}")
-
-        st.markdown(
-            f"""
-            <div class="access-shell" style="margin-top:0.8rem;">
-                <div class="access-top">
-                    <div>
-                        <div class="portal-eyebrow">{modulo['codigo']} · Temario</div>
-                        <h2 class="access-heading">{modulo['titulo']}</h2>
-                        <p class="access-desc">{modulo['subtitulo']}</p>
-                    </div>
-                    <span class="portal-chip">{len(lecciones)} lecciones</span>
-                </div>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        for l_i, lec in enumerate(lecciones):
-            clave = f"{modulo['id']}:{lec['id']}"
-            hecho = clave in st.session_state.completadas
-            row_cls = "lesson-row done" if hecho else "lesson-row"
-            col_row, col_go = st.columns([5.6, 1.4], gap="small", vertical_alignment="center")
-            with col_row:
-                dur = f" · {lec['duracion']}" if lec["duracion"] else ""
-                estado_lbl = "Revisado" if hecho else "Vídeo"
-                st.markdown(
-                    f"""
-                    <div class="{row_cls}">
-                        <span class="lesson-title">{lec['titulo']}</span>
-                        <span class="lesson-tag">{estado_lbl}{dur}</span>
-                    </div>
-                    """,
-                    unsafe_allow_html=True,
-                )
-            with col_go:
-                if st.button("Ver", key=f"btn_ver_{l_i}", use_container_width=True):
-                    _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=l_i)
-
-        st.markdown("</div>", unsafe_allow_html=True)
-
-    elif vista == "leccion":
-        leccion = lecciones[leccion_idx]
-        clave = f"{modulo['id']}:{leccion['id']}"
-
-        nav1, nav2 = st.columns(2, gap="medium")
-        with nav1:
-            if st.button(f"← Temario {modulo['titulo']}", key="btn_to_mod", use_container_width=True):
-                st.session_state.ultimo_tick.pop(clave, None)
-                _ir_a_vista("modulo", modulo_idx=modulo_idx)
-        with nav2:
-            if st.button("Acceder a la formación", key="btn_to_inicio", use_container_width=True):
-                st.session_state.ultimo_tick.pop(clave, None)
-                _ir_a_vista("inicio")
-
-        st.markdown(
-            f"""
-            <div class="access-shell" style="margin-top:0.8rem;">
-                <div class="portal-eyebrow">{modulo['titulo']} · Lección {leccion_idx + 1} de {len(lecciones)}</div>
-                <h2 class="access-heading" style="margin-bottom:14px;">{leccion['titulo']}</h2>
-            """,
-            unsafe_allow_html=True,
-        )
-
-        _render_video_vimeo(leccion["url"])
-
-        dur_seg = _parsear_duracion_seg(leccion)
-        umbral_seg = dur_seg * 0.8 if dur_seg > 0 else 0
-
-        ahora = time.monotonic()
-        prev_tick = st.session_state.ultimo_tick.get(clave)
-        if prev_tick is not None:
-            delta = max(0.0, min(ahora - prev_tick, 3.0))
-            st.session_state.tiempo_acumulado[clave] = (
-                st.session_state.tiempo_acumulado.get(clave, 0.0) + delta
-            )
-        st.session_state.ultimo_tick[clave] = ahora
-
-        acumulado = st.session_state.tiempo_acumulado.get(clave, 0.0)
-        cumplido_80 = (umbral_seg == 0) or (acumulado >= umbral_seg)
-
-        if cumplido_80 and clave not in st.session_state.completadas:
-            st.session_state.completadas.add(clave)
-            st.session_state[f"chk_{clave}"] = True
-
-        marcado = st.checkbox(
-            "Marcar esta lección como revisada",
-            value=(clave in st.session_state.completadas),
-            key=f"chk_{clave}",
-        )
-        if marcado:
-            st.session_state.completadas.add(clave)
-        else:
-            st.session_state.completadas.discard(clave)
-
-        st.write("")
-        p_col, n_col = st.columns(2, gap="medium")
-        with p_col:
-            if st.button("← Anterior", key="btn_prev", disabled=(leccion_idx == 0), use_container_width=True):
-                st.session_state.ultimo_tick.pop(clave, None)
-                _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=leccion_idx - 1)
-        with n_col:
             if st.button(
-                "Siguiente →",
-                key="btn_next",
+                f"Abrir {mod['titulo']}",
+                key=f"btn_abrir_{idx}",
                 type="primary",
-                disabled=(leccion_idx >= len(lecciones) - 1) or (not cumplido_80),
                 use_container_width=True,
             ):
-                st.session_state.ultimo_tick.pop(clave, None)
-                _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=leccion_idx + 1)
+                _ir_a_vista("modulo", modulo_idx=idx)
 
-        st.markdown("</div>", unsafe_allow_html=True)
+    with col_quiz_win:
+        _render_quiz_launcher_card(total_lecciones, hechas_total)
 
-        if not cumplido_80 and leccion_idx < len(lecciones) - 1:
-            time.sleep(2.5)
-            st.rerun()
+    st.markdown("</div>", unsafe_allow_html=True)
 
-if col_quiz is not None:
-    with col_quiz:
-        _render_quiz_panel(total_lecciones, hechas_total)
+elif vista == "modulo":
+    c_back, c_prog, c_quiz = st.columns([1.5, 2.7, 1.5], gap="medium", vertical_alignment="center")
+    with c_back:
+        if st.button("← Formación", key="btn_back_inicio", use_container_width=True):
+            _ir_a_vista("inicio")
+    with c_prog:
+        hechas_mod = sum(
+            1 for lec in lecciones if f"{modulo['id']}:{lec['id']}" in st.session_state.completadas
+        )
+        st.progress(hechas_mod / max(len(lecciones), 1), text=f"{modulo['titulo']} · {hechas_mod}/{len(lecciones)} completadas")
+    with c_quiz:
+        if st.button("Cuestionario compactación", key="btn_quiz_from_mod", use_container_width=True):
+            _modal_cuestionario_compactacion()
+
+    st.markdown(
+        f"""
+        <div class="access-shell" style="margin-top:1.1rem;">
+            <div class="access-top">
+                <div>
+                    <div class="portal-eyebrow">{modulo['codigo']} · Temario</div>
+                    <h2 class="access-heading">{modulo['titulo']}</h2>
+                    <p class="access-desc">{modulo['subtitulo']}</p>
+                </div>
+                <span class="portal-chip">{len(lecciones)} lecciones</span>
+            </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    for l_i, lec in enumerate(lecciones):
+        clave = f"{modulo['id']}:{lec['id']}"
+        hecho = clave in st.session_state.completadas
+        row_cls = "lesson-row done" if hecho else "lesson-row"
+        col_row, col_go = st.columns([5.8, 1.4], gap="medium", vertical_alignment="center")
+        with col_row:
+            dur = f" · {lec['duracion']}" if lec["duracion"] else ""
+            estado_lbl = "Revisado" if hecho else "Vídeo"
+            st.markdown(
+                f"""
+                <div class="{row_cls}">
+                    <span class="lesson-title">{lec['titulo']}</span>
+                    <span class="lesson-tag">{estado_lbl}{dur}</span>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        with col_go:
+            if st.button("Ver", key=f"btn_ver_{l_i}", use_container_width=True):
+                _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=l_i)
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+elif vista == "leccion":
+    leccion = lecciones[leccion_idx]
+    clave = f"{modulo['id']}:{leccion['id']}"
+
+    nav1, nav2, nav3 = st.columns([1.6, 1.4, 1.5], gap="medium")
+    with nav1:
+        if st.button(f"← Temario {modulo['titulo']}", key="btn_to_mod", use_container_width=True):
+            st.session_state.ultimo_tick.pop(clave, None)
+            _ir_a_vista("modulo", modulo_idx=modulo_idx)
+    with nav2:
+        if st.button("Formación", key="btn_to_inicio", use_container_width=True):
+            st.session_state.ultimo_tick.pop(clave, None)
+            _ir_a_vista("inicio")
+    with nav3:
+        if st.button("Cuestionario compactación", key="btn_quiz_from_lec", use_container_width=True):
+            _modal_cuestionario_compactacion()
+
+    st.markdown(
+        f"""
+        <div class="access-shell" style="margin-top:1.1rem;">
+            <div class="portal-eyebrow">{modulo['titulo']} · Lección {leccion_idx + 1} de {len(lecciones)}</div>
+            <h2 class="access-heading" style="margin-bottom:16px;">{leccion['titulo']}</h2>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    _render_video_vimeo(leccion["url"])
+
+    dur_seg = _parsear_duracion_seg(leccion)
+    umbral_seg = dur_seg * 0.8 if dur_seg > 0 else 0
+
+    ahora = time.monotonic()
+    prev_tick = st.session_state.ultimo_tick.get(clave)
+    if prev_tick is not None:
+        delta = max(0.0, min(ahora - prev_tick, 3.0))
+        st.session_state.tiempo_acumulado[clave] = (
+            st.session_state.tiempo_acumulado.get(clave, 0.0) + delta
+        )
+    st.session_state.ultimo_tick[clave] = ahora
+
+    acumulado = st.session_state.tiempo_acumulado.get(clave, 0.0)
+    cumplido_80 = (umbral_seg == 0) or (acumulado >= umbral_seg)
+
+    if cumplido_80 and clave not in st.session_state.completadas:
+        st.session_state.completadas.add(clave)
+        st.session_state[f"chk_{clave}"] = True
+
+    marcado = st.checkbox(
+        "Marcar esta lección como revisada",
+        value=(clave in st.session_state.completadas),
+        key=f"chk_{clave}",
+    )
+    if marcado:
+        st.session_state.completadas.add(clave)
+    else:
+        st.session_state.completadas.discard(clave)
+
+    st.write("")
+    p_col, n_col = st.columns(2, gap="large")
+    with p_col:
+        if st.button("← Anterior", key="btn_prev", disabled=(leccion_idx == 0), use_container_width=True):
+            st.session_state.ultimo_tick.pop(clave, None)
+            _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=leccion_idx - 1)
+    with n_col:
+        if st.button(
+            "Siguiente →",
+            key="btn_next",
+            type="primary",
+            disabled=(leccion_idx >= len(lecciones) - 1) or (not cumplido_80),
+            use_container_width=True,
+        ):
+            st.session_state.ultimo_tick.pop(clave, None)
+            _ir_a_vista("leccion", modulo_idx=modulo_idx, leccion_idx=leccion_idx + 1)
+
+    st.markdown("</div>", unsafe_allow_html=True)
+
+    if not cumplido_80 and leccion_idx < len(lecciones) - 1:
+        time.sleep(2.5)
+        st.rerun()
